@@ -1,0 +1,51 @@
+﻿@model IEnumerable<GestionInventario.Models.Puesto>
+
+@{
+    ViewData["Title"] = "Lista de Puestos";
+
+}
+<div>
+    <div class=" row">
+        <div class="col-4">
+            <h3> Lista de Puestos</h3>
+        </div>
+        <div class="col-3">
+            <a asp-action="Crear" class="btn btn-primary text-white form-control">Crear</a>
+        </div>
+        <div class="col-5">
+        </div>
+    </div>
+
+
+    <div>
+    </div>
+    <table class="table table-striped border">
+        @* <thead class="thead-dark"> *@
+        <tr>
+            <th>Nombre</th>
+            <th>Descripcion</th>
+            <th>Dueño</th>
+            <th>Responsable</th>
+            <th></th>
+        </tr>
+        @* </thead> *@
+        @foreach (var puestoX in Model)
+        {
+            <tr>
+                <td>@puestoX.nombre</td>
+                <td>@puestoX.descripcion</td>
+                <td>@puestoX.DuenioId</td>
+                <td>@puestoX.ResponsableId</td>
+                <td>@puestoX.ResponsableId</td>
+                <td>
+                    <a class="btn btn-primary text-white" asp-action="Editar" asp-route-id="@puestoX.id">Editar</a>
+                    <a class="btn btn-info text-white" asp-action="Detalle" asp-route-id="@puestoX.id">Detalle</a>
+                    <a class="btn btn-danger text-white" asp-action="Borrar" asp-route-id="@puestoX.id">Borrar</a>
+                </td>
+            </tr>
+        }
+    </table>
+
+    <p>Cantidad de registros: @Model?.Count() </p>
+
+</div>

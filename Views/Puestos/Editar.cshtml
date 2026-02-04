@@ -1,0 +1,42 @@
+﻿@model GestionInventario.Models.Puesto
+
+@{
+    ViewData["Title"] = "Editar Puesto";
+
+}
+<h1 class="mb-4">Editar Puesto</h1>
+<form asp-action="Editar" class="mt-3">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="nombre" class="form-label"></label>
+        <input asp-for="nombre" class="form-control" placeholder="Ingrese el nombre ">
+        <span asp-validation-for="nombre" class="=text-danger  "></span>
+
+    </div>
+    <div class="mb-3">
+        <label asp-for="descripcion" class="form-label"></label>
+        <input asp-for="descripcion" class="form-control" placeholder="Ingrese la descripcion">
+        <span asp-validation-for="descripcion" class="=text-danger  "></span>
+
+    </div>
+    <div class="mb-3">
+        <label asp-for="DuenioId" class="form-label"></label>
+        <input asp-for="DuenioId" class="form-control" placeholder="Ingrese el nombre del dueño">
+        @* <span asp-validation-for="DuenioId" class="=text-danger  "></span> *@
+
+    </div>
+    <div class="mb-3">
+        <label asp-for="ResponsableId" class="form-label"></label>
+        <input asp-for="ResponsableId" class="form-control" placeholder="Ingrese el nombre del responsable">
+        @* <span asp-validation-for="DuenioId" class="=text-danger  "></span> *@
+
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+
+</form>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

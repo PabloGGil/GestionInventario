@@ -1,0 +1,36 @@
+﻿@model GestionInventario.Models.Puesto
+
+@{
+    ViewData["Title"] = "Detalle Puestos";
+
+}
+<h1 class="mb-4">Detalle de Puestos</h1>
+<div class="card">
+    <div class=" card-body">
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Mensaje"]
+            </div>
+        }
+
+        <h4 class="card-title">@Model.nombre</h4>
+        <p><strong>ID:</strong>@Model.id</p>
+
+        @if (Model.equipos != null && Model.equipos.Any())
+        {
+            <ul>
+                @foreach (var equipoX in Model.equipos)
+                {
+                    <li>@equipoX.codigo</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>No hay equipos de este puesto</p>
+        }
+    </div>
+</div>
+
+<a class="btn btn-primary text-white" asp-action="Index">volver</a>

@@ -1,0 +1,30 @@
+﻿@model GestionInventario.Models.estados
+
+@{
+    ViewData["Title"] = "Detalle Estados";
+
+}
+<h1 class="mb-4">Detalle de Tipos de Equipo</h1>
+<div class="card">
+    <div class=" card-body">
+
+        <h4 class="card-title">@Model.nombre</h4>
+        <p><strong>ID:</strong>@Model.Id</p>
+        
+        @if (Model.equipos != null && Model.equipos.Any())
+        {
+            <ul>
+                @foreach (var equipos in Model.equipos)
+                {
+                    <li>@equipos.codigo</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>No hay equipos de este tipo</p>
+        }
+    </div>
+</div>
+
+<a class="btn btn-primary text-white" asp-action="Index">volver</a>

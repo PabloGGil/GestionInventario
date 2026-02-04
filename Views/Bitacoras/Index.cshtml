@@ -1,0 +1,44 @@
+﻿@model IEnumerable<GestionInventario.Models.bitacora>
+
+@{
+    ViewData["Title"] = "Bitacora ";
+
+}
+<div>
+    <div class=" row">
+        <div class="col-4">
+            <h3> Bitacora de acciones</h3>
+        </div>
+        
+    </div>
+
+
+    <div>
+    </div>
+    <table class="table table-striped border">
+        @* <thead class="thead-dark"> *@
+        <tr>
+            <th>Fecha</th>
+            <th>Accion</th>
+            <th>Objeto</th>
+            <th>Detalle Cambio</th>
+            <th>Usuario</th>
+            <th></th>
+        </tr>
+        @* </thead> *@
+        @foreach (var bitacora in Model)
+        {
+            <tr>
+                <td>@bitacora.fecha</td>
+                <td>@bitacora.accion</td>
+                <td>@bitacora.objetoAfectado</td>
+                <td>@bitacora.DetallesCambio</td>
+                <td>@bitacora.usuario</td>
+                <td>@bitacora.ipAddr</td>
+            </tr>
+        }
+    </table>
+
+    <p>Cantidad de registros: @Model?.Count() </p>
+
+</div>

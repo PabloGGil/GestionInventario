@@ -9,26 +9,7 @@ namespace GestionInventario.Models;
 [Table("puesto", Schema = "schinv")]
 public partial class Puesto
 {
-    //[Key]
-    //public int Id { get; set; }
-
-    //public string nombre { get; set; } = null!;
-
-    //public string? descripcion { get; set; }
-
-
-    //[ForeignKey("duenio")]
-    //[InverseProperty("persona")]
-
-    //public int? duenio { get; set; }
-    //public persona persona { get; set; } 
-
-    //[ForeignKey("responsable")]
-    //[InverseProperty("persona")]
-    //public int? responsable { get; set; }
-
-    //[InverseProperty("puesto")]
-    //public virtual ICollection<equipo> equipos { get; set; } = new List<equipo>();
+ 
 
     public int id { get; set; }
     public string nombre { get; set; } = null!; 

@@ -1,6 +1,7 @@
 ﻿using GestionInventario.Datos;
 using GestionInventario.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 
@@ -25,7 +26,14 @@ namespace GestionInventario.Controllers
         // GET: Tipos de equipo
         public async Task<IActionResult> Index()
         {
-            var puestos= await _contexto.puestos.ToListAsync();
+            ViewBag.Duenio = _contexto.Personas.ToList();
+
+            var puestos= await _contexto.puestos.
+                Include(p =>p.Duenio).
+                Include(p => p.Responsable).
+                Include(p=>p.equipos).
+                ToListAsync();
+          
             return View(puestos);
         }
 
@@ -46,17 +54,32 @@ namespace GestionInventario.Controllers
         // GET: Crear /
         public IActionResult Crear()
         {
+            //ViewBag.Duenio = new SelectList(_contexto.Personas,"id","nombre");
+            var personasList = _contexto.Personas?.ToList() ?? new List<Persona>();
+
+            //ViewBag.persona = new SelectList(personasList, "id", "nombre");
+            //Console.WriteLine($"Cantidad de personas: {personasList.Count}");
+            //var selectListItems = personasList.Select(p => new SelectListItem
+            //{
+            //    Value = p.Id.ToString(),
+            //    Text = p.nombre
+            //}).ToList();
+            ViewBag.persona = new SelectList(personasList, "Id", "nombre");
+
+            //Console.WriteLine($"ViewBag.persona es null: {ViewBag.persona == null}");
+            //Console.WriteLine($"Cantidad en SelectList: {(ViewBag.persona as SelectList)?.Count() ?? 0}");
             return View();
         }
 
         //POST: Puestos/Crear
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Crear([Bind("nombre", "descripcion","duenio")] Puesto puestoX)
+        public async Task<IActionResult> Crear([Bind("nombre", "descripcion","DuenioId","ResponsableId")] Puesto puestoX)
         {
             if (_contexto.puestos.Any(a => a.nombre == puestoX.nombre))
             {
                 ModelState.AddModelError("nombre", "Ya existe un puesto con este nombre");
+                
             }
             if (ModelState.IsValid)
             {
@@ -79,14 +102,15 @@ namespace GestionInventario.Controllers
             if (id == null) return NotFound();
             var puestoX = await _contexto.puestos.FindAsync(id);
             if (puestoX == null) return NotFound();
-
+            var personasList = _contexto.Personas?.ToList() ?? new List<Persona>();
+            ViewBag.persona = new SelectList(personasList, "Id", "nombre");
             return View(puestoX);
         }
 
         //POST: Tipo Equipos /Editar/id
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Editar(int id, [Bind("nombre", "descripcion", "duenio")] Puesto puestoX)
+        public async Task<IActionResult> Editar(int id, [Bind("id","nombre", "descripcion", "DuenioId","ResponsableId")] Puesto puestoX)
         {
 
             if (id != puestoX.id) return NotFound();
@@ -136,7 +160,6 @@ namespace GestionInventario.Controllers
             if (puestoABorrar.equipos.Count() != 0)
             {
                 TempData["Mensaje"] = "Para poder Borrar, el puesto DEBE estar vacio";
-                //ModelState.AddModelError("equipos", "el puesto debe estar vacio");
                 return RedirectToAction("Detalle", new { id = id });
             }
             if(ModelState.IsValid)
@@ -146,12 +169,11 @@ namespace GestionInventario.Controllers
                 datoBitacora.DetallesCambio = "anterior: " + JsonConvert.SerializeObject(puestoABorrar);
                 _contexto.Add(datoBitacora);
                 await _contexto.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+               
             }
             return RedirectToAction(nameof(Index));
 
-            //return RedirectToAction(nameof(Index));
-            return View();
+           
         }
     }
 

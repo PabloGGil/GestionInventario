@@ -1,16 +1,16 @@
 ﻿@model GestionInventario.Models.Puesto
 
-@{
+@* @{
     ViewData["Title"] = "Nuevo Puesto";
 
-}
+} *@
 <h1 class="mb-4">Nuevo Puesto</h1>
 <form asp-action="Crear" class="mt-3">
     <div asp-validation-summary="All" class="text-danger"></div>
     <div class="mb-3">
         <label asp-for="nombre" class="form-label"></label>
         <input asp-for="nombre" class="form-control" placeholder="Ingrese el nombre ">
-        <span asp-validation-for="nombre" class="=text-danger  "></span>
+        <span asp-validation-for="nombre" class="text-danger  "></span>
 
     </div>
     <div class="mb-3">
@@ -20,15 +20,17 @@
 
     </div>
     <div class="mb-3">
-        <label asp-for="DuenioId" class="form-label"></label>
-        <input asp-for="DuenioId" class="form-control" placeholder="Ingrese el nombre del dueño">
-        @* <span asp-validation-for="DuenioId" class="=text-danger  "></span> *@
+        <label class="form-label">Dueño</label>
+        <select asp-for="DuenioId" class="form-control" asp-items="@(ViewBag.persona as SelectList)">
+            <option value="">-- Seleccione --</option>
+        </select>
 
     </div>
     <div class="mb-3">
-        <label asp-for="ResponsableId" class="form-label"></label>
-        <input asp-for="ResponsableId" class="form-control" placeholder="Ingrese el nombre del dueño">
-        @* <span asp-validation-for="ResponsableId" class="=text-danger  "></span> *@
+        <label class="form-label">Responsable</label>
+        <select asp-for="ResponsableId" class="form-control" asp-items="@(ViewBag.persona as SelectList)">
+            <option value="">-- Seleccione --</option>
+        </select>
 
     </div>
     <button type="submit" class="btn btn-success">Guardar</button>

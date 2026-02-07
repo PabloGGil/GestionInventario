@@ -26,6 +26,7 @@
             <th>Descripcion</th>
             <th>Dueño</th>
             <th>Responsable</th>
+            <th>Cant Eq</th>
             <th></th>
         </tr>
         @* </thead> *@
@@ -34,9 +35,9 @@
             <tr>
                 <td>@puestoX.nombre</td>
                 <td>@puestoX.descripcion</td>
-                <td>@puestoX.DuenioId</td>
-                <td>@puestoX.ResponsableId</td>
-                <td>@puestoX.ResponsableId</td>
+                <td>@puestoX.Duenio.nombre</td>
+                <td>@puestoX.Responsable.nombre</td>
+                <td>@puestoX.equipos.Count()</td>
                 <td>
                     <a class="btn btn-primary text-white" asp-action="Editar" asp-route-id="@puestoX.id">Editar</a>
                     <a class="btn btn-info text-white" asp-action="Detalle" asp-route-id="@puestoX.id">Detalle</a>

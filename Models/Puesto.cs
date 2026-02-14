@@ -23,5 +23,5 @@ public partial class Puesto
     public Persona? Responsable { get; set; }
 
   
-    public virtual IEnumerable<equipo> equipos { get; set; } = new List<equipo>();
+    public virtual IEnumerable<Equipo> equipos { get; set; } = new List<Equipo>();
 }

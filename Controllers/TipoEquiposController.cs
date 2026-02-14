@@ -52,7 +52,7 @@ namespace GestionInventario.Controllers
         //POST: Tipo Equipos /Crear
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Crear([Bind("nombre","descripcion" )]tipo_equipo tequipo)
+        public async Task<IActionResult> Crear([Bind("nombre","descripcion" )]TipoEquipo tequipo)
         {
             if (_contexto.tipo_equipos.Any(a => a.nombre == tequipo.nombre))
             {
@@ -86,7 +86,7 @@ namespace GestionInventario.Controllers
         //POST: Tipo Equipos /Editar/id
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Editar(int id,[Bind("nombre", "descripcion","estado")] tipo_equipo tequipo)
+        public async Task<IActionResult> Editar(int id,[Bind("nombre", "descripcion","estado")] TipoEquipo tequipo)
         {   
             
             if(id!=tequipo.id_tipo) return NotFound();

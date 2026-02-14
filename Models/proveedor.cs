@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace GestionInventario.Models;
 
 [Table("proveedor", Schema = "schinv")]
-public partial class proveedor
+public partial class Proveedor
 {
     [Key]
     public int id_proveedor { get; set; }
@@ -24,5 +24,5 @@ public partial class proveedor
     public DateTime? timestamp { get; set; }
 
     [InverseProperty("proveedor")]
-    public virtual ICollection<equipo> equipos { get; set; } = new List<equipo>();
+    public virtual ICollection<Equipo> equipos { get; set; } = new List<Equipo>();
 }

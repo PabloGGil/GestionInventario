@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace GestionInventario.Models;
 
 [Table("equipos", Schema = "schinv")]
-public partial class equipo
+public partial class Equipo
 {
     [Key]
     public int id_equipo { get; set; }
@@ -32,18 +32,18 @@ public partial class equipo
     
     public int estado_id { get; set; }
     [ForeignKey("estado_id" )]
-    public estados estado { get; set; }
+    public Estados ? estado { get; set; }
     public int? proveedor_id { get; set; }
 
     [ForeignKey("proveedor_id")]
     [InverseProperty("equipos")]
-    public virtual proveedor? proveedor { get; set; }
+    public virtual Proveedor? proveedor { get; set; }
 
     [ForeignKey("puesto_id")]
     [InverseProperty("equipos")]
-    public virtual Puesto puesto { get; set; } = null!;
+    public virtual Puesto ? puesto { get; set; } = null!;
 
     [ForeignKey("tipo_id")]
     [InverseProperty("equipos")]
-    public virtual tipo_equipo tipo { get; set; } = null!;
+    public virtual TipoEquipo? tipo { get; set; } = null!;
 }

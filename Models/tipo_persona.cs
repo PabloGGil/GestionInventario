@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace GestionInventario.Models;
 
 [Table("tipo_persona", Schema = "schinv")]
-public partial class tipo_persona
+public partial class TipoPersona
 {
     [Key]
     public int id_tipopersona { get; set; }

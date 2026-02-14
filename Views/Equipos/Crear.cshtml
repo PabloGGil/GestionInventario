@@ -1,0 +1,71 @@
+﻿@model GestionInventario.Models.Equipo
+
+@* @{
+    ViewData["Title"] = "Nuevo Puesto";
+
+} *@
+<h1 class="mb-4">Nuevo Equipo</h1>
+<form asp-action="Crear" class="mt-3">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="codigo" class="form-label"></label>
+        <input asp-for="codigo" class="form-control" placeholder="Ingrese el codigo ">
+        <span asp-validation-for="codigo" class="text-danger  "></span>
+    </div>
+  
+    <div class="mb-3">
+        <label class="form-label">Tipo</label>
+        <select asp-for="tipo_id" class="form-control" asp-items="@(ViewBag.tipos as SelectList)"> 
+        
+            <option value="">-- Seleccione Tipo de equipo --</option>
+        </select>
+
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Marca</label>
+
+        <!-- Select con marcas existentes -->
+        <select asp-for="marca" class="form-control" asp-items="@(ViewBag.marcas as SelectList)">
+            <option value="">-- Seleccione Marca --</option>
+        </select>
+
+        <!-- Campo para nueva marca -->
+        <input type="text" name="nuevaMarca" class="form-control mt-2"
+               placeholder="O ingrese una nueva marca" />
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label">Modelo</label>
+
+        <!-- Select con marcas existentes -->
+        <select asp-for="modelo" class="form-control" asp-items="@(ViewBag.modelo as SelectList)">
+            <option value="">-- Seleccione Modelo --</option>
+        </select>
+
+        <!-- Campo para nueva marca -->
+        <input type="text" name="nuevaModelo" class="form-control mt-2"
+               placeholder="O ingrese un nuevo modelo" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="serie" class="form-label"></label>
+        <input asp-for="serie" class="form-control" placeholder="Ingrese el Numero de serie ">
+        <span asp-validation-for="serie" class="text-danger  "></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Proveedor</label>
+        <select asp-for="tipo_id" class="form-control" asp-items="@(ViewBag.proveedores as SelectList)">
+            <option value="">-- Seleccione Proveedor--</option>
+        </select>
+
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+
+</form>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+   
+}
+

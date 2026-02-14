@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace GestionInventario.Models;
 
 [Table("tipo_equipo", Schema = "schinv")]
-public partial class tipo_equipo
+public partial class TipoEquipo
 {
     [Key]
     public int id_tipo { get; set; }
@@ -20,5 +20,5 @@ public partial class tipo_equipo
     public int? estado { get; set; }
 
     [InverseProperty("tipo")]
-    public virtual ICollection<equipo> equipos { get; set; } = new List<equipo>();
+    public virtual ICollection<Equipo> equipos { get; set; } = new List<Equipo>();
 }

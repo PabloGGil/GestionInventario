@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace GestionInventario.Models;
 
 [Table("bitacora", Schema = "schinv")]
-public partial class bitacora
+public partial class Bitacora
 {
     [Key]
     public int id { get; set; }

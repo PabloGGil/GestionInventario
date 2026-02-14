@@ -16,7 +16,11 @@ public partial class Persona
 
     public string? username { get; set; }
 
+    public string password { get; set; } = null!;
+    public int rolId { get; set; }
     public int? tipo { get; set; }
+    //propiedades de navegacion
     public List<Puesto> PuestosDuenio { get; set; }=new List<Puesto>();
     public List<Puesto> PuestosResponsable { get; set; } = new List<Puesto>();
+    public List<Rol> Roles { get; set; }= new List<Rol>();
 }

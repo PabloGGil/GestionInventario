@@ -19,25 +19,26 @@ public partial class ApplicationDbContext : DbContext
 
    
 
-    public virtual DbSet<bitacora> bitacoras { get; set; }
+    public virtual DbSet<Bitacora> bitacoras { get; set; }
 
-    public virtual DbSet<equipo> equipos { get; set; }
+    public virtual DbSet<Equipo> equipos { get; set; }
 
     public virtual DbSet<equipo_ubic> equipo_ubics { get; set; }
-    public virtual DbSet<estados> estados { get; set; }
-    public virtual DbSet<grupo> grupos { get; set; }
+    public virtual DbSet<Estados> estados { get; set; }
+    public virtual DbSet<Modulo> Modulos { get; set; }
+    public virtual DbSet<Rol> roles { get; set; }
 
-    public virtual DbSet<perm_tipo> perm_tipos { get; set; }
-
+    public virtual DbSet<Rol_operacion> Roles_operacion { get; set; }
+    public virtual DbSet<Operacion> Operaciones { get; set; }
     public virtual DbSet<Persona> Personas { get; set; }
 
-    public virtual DbSet<proveedor> proveedors { get; set; }
+    public virtual DbSet<Proveedor> proveedors { get; set; }
 
     public virtual DbSet<Puesto> puestos { get; set; }
 
-    public virtual DbSet<tipo_equipo> tipo_equipos { get; set; }
+    public virtual DbSet<TipoEquipo> tipo_equipos { get; set; }
 
-    public virtual DbSet<tipo_persona> tipo_personas { get; set; }
+    public virtual DbSet<TipoPersona> tipo_personas { get; set; }
 
     public virtual DbSet<usr_grupo> usr_grupos { get; set; }
 
@@ -48,12 +49,12 @@ public partial class ApplicationDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
-        modelBuilder.Entity<bitacora>(entity =>
+        modelBuilder.Entity<Bitacora>(entity =>
         {
             entity.HasKey(e => e.id).HasName("bitacora_pkey");
         });
 
-        modelBuilder.Entity<equipo>(entity =>
+        modelBuilder.Entity<Equipo>(entity =>
         {
             entity.HasKey(e => e.id_equipo).HasName("equipo_pkey");
 
@@ -70,30 +71,53 @@ public partial class ApplicationDbContext : DbContext
                 .HasConstraintName("fk_tipo_equipo");
         });
 
-        modelBuilder.Entity<grupo>(entity =>
+        modelBuilder.Entity<Rol>(entity =>
         {
-            entity.HasKey(e => e.id_grupo).HasName("grupos_pkey");
+            entity.HasKey(e => e.id).HasName("rol_pkey");
+        });
+
+
+        modelBuilder.Entity<Rol_operacion>(entity =>
+        {
+            entity.HasKey(e => e.id).HasName("rol_operacion_pkey");
             //entity.HasOne(d => d.proveedor).WithMany(p => p.equipos).HasConstraintName("fk_proveedor");
         });
 
-        modelBuilder.Entity<Persona>(entity =>
+        modelBuilder.Entity<Operacion>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("persona_pkey");
+            entity.HasKey(e => e.id).HasName("operacion_pkey");
+            //entity.HasOne(d => d.proveedor).WithMany(p => p.equipos).HasConstraintName("fk_proveedor");
         });
 
-        modelBuilder.Entity<proveedor>(entity =>
+        //modelBuilder.Entity<Modulo>(entity =>
+        //{
+        //    entity.HasKey(e => e.id).HasName("modulo_pkey");
+        //    //entity.HasOne(d => d.proveedor).WithMany(p => p.equipos).HasConstraintName("fk_proveedor");
+        //});
+
+        modelBuilder.Entity<Rol_operacion>(entity =>
+        {
+            entity.HasKey(e => e.id).HasName("rol_operacion_pkey");
+            //entity.HasOne(d => d.proveedor).WithMany(p => p.equipos).HasConstraintName("fk_proveedor");
+        });
+        //modelBuilder.Entity<Persona>(entity =>
+        //{
+        //    entity.HasKey(e => e.Id).HasName("persona_pkey");
+        //});
+
+        modelBuilder.Entity<Proveedor>(entity =>
         {
             entity.HasKey(e => e.id_proveedor).HasName("proveedor_pkey");
         });
 
         
 
-        modelBuilder.Entity<tipo_equipo>(entity =>
+        modelBuilder.Entity<TipoEquipo>(entity =>
         {
             entity.HasKey(e => e.id_tipo).HasName("tipo_equipo_pkey");
         });
 
-        modelBuilder.Entity<tipo_persona>(entity =>
+        modelBuilder.Entity<TipoPersona>(entity =>
         {
             entity.HasKey(e => e.id_tipopersona).HasName("tipo_persona_pkey");
         });

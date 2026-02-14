@@ -7,10 +7,12 @@ using Microsoft.EntityFrameworkCore;
 namespace GestionInventario.Models;
 
 [Keyless]
-[Table("perm_tipo", Schema = "schinv")]
-public partial class perm_tipo
+[Table("rol_operacion", Schema = "schinv")]
+public partial class Rol_operacion
 {
-    public int? id_grupo { get; set; }
+    [Key]
+    public int id { get; set; }
+    public int rolId { get; set; }
 
-    public int? id_tipo { get; set; }
+    public int operacionId { get; set; }
 }

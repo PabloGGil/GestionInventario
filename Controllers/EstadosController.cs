@@ -9,11 +9,11 @@ namespace GestionInventario.Controllers
     public class EstadosController : Controller
     {
         private readonly ApplicationDbContext _contexto;
-        public bitacora datoBitacora;
+        public Bitacora datoBitacora;
         public EstadosController(ApplicationDbContext contexto)
         {
             _contexto = contexto;
-            datoBitacora = new bitacora();
+            datoBitacora = new Bitacora();
             datoBitacora.fecha = DateTime.Now;
             datoBitacora.objetoAfectado = "Tabla Estados";
             datoBitacora.usuario = "aca va el usuario logiado";
@@ -52,7 +52,7 @@ namespace GestionInventario.Controllers
         //POST: Estados /Crear
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Crear([Bind("nombre", "descripcion")] estados estado)
+        public async Task<IActionResult> Crear([Bind("nombre", "descripcion")] Estados estado)
         {
             if (_contexto.tipo_equipos.Any(a => a.nombre == estado.nombre))
             {
@@ -86,7 +86,7 @@ namespace GestionInventario.Controllers
         //POST: Estados /Editar/id
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Editar(int id, [Bind("nombre", "descripcion")] estados estadoX)
+        public async Task<IActionResult> Editar(int id, [Bind("nombre", "descripcion")] Estados estadoX)
         {
 
             if (id != estadoX.Id) return NotFound();

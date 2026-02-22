@@ -9,11 +9,11 @@ namespace GestionInventario.Controllers
     public class TipoEquiposController : Controller
     {
         private readonly ApplicationDbContext _contexto;
-        public bitacora datoBitacora;
+        public Bitacora datoBitacora;
         public TipoEquiposController(ApplicationDbContext contexto)
         {
             _contexto = contexto;
-            datoBitacora=new bitacora();
+            datoBitacora=new Bitacora();
             datoBitacora.fecha = DateTime.Now;
             datoBitacora.objetoAfectado = "Tabla Tipo-Equipo";
             datoBitacora.usuario = "aca va el usuario logiado";

@@ -17,4 +17,6 @@ public partial class Rol
     public string? descripcion { get; set; }
     public int ? personaId { get; set; }
     public Persona ? Persona { get; set; }
+
+    public List<Rol_operacion> RolesOperaciones { get; set; }
 }

@@ -23,7 +23,7 @@ public partial class ApplicationDbContext : DbContext
 
     public virtual DbSet<Equipo> equipos { get; set; }
 
-    public virtual DbSet<equipo_ubic> equipo_ubics { get; set; }
+
     public virtual DbSet<Estados> estados { get; set; }
     public virtual DbSet<Modulo> Modulos { get; set; }
     public virtual DbSet<Rol> roles { get; set; }
@@ -32,7 +32,7 @@ public partial class ApplicationDbContext : DbContext
     public virtual DbSet<Operacion> Operaciones { get; set; }
     public virtual DbSet<Persona> Personas { get; set; }
 
-    public virtual DbSet<Proveedor> proveedors { get; set; }
+    public virtual DbSet<Proveedor> proveedores { get; set; }
 
     public virtual DbSet<Puesto> puestos { get; set; }
 
@@ -40,7 +40,7 @@ public partial class ApplicationDbContext : DbContext
 
     public virtual DbSet<TipoPersona> tipo_personas { get; set; }
 
-    public virtual DbSet<usr_grupo> usr_grupos { get; set; }
+
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
@@ -77,11 +77,11 @@ public partial class ApplicationDbContext : DbContext
         });
 
 
-        modelBuilder.Entity<Rol_operacion>(entity =>
-        {
-            entity.HasKey(e => e.id).HasName("rol_operacion_pkey");
-            //entity.HasOne(d => d.proveedor).WithMany(p => p.equipos).HasConstraintName("fk_proveedor");
-        });
+        //modelBuilder.Entity<Rol_operacion>(entity =>
+        //{
+        //    entity.HasKey(e => e.id).HasName("rol_operacion_pkey");
+        //    //entity.HasOne(d => d.proveedor).WithMany(p => p.equipos).HasConstraintName("fk_proveedor");
+        //});
 
         modelBuilder.Entity<Operacion>(entity =>
         {
@@ -95,15 +95,12 @@ public partial class ApplicationDbContext : DbContext
         //    //entity.HasOne(d => d.proveedor).WithMany(p => p.equipos).HasConstraintName("fk_proveedor");
         //});
 
-        modelBuilder.Entity<Rol_operacion>(entity =>
-        {
-            entity.HasKey(e => e.id).HasName("rol_operacion_pkey");
-            //entity.HasOne(d => d.proveedor).WithMany(p => p.equipos).HasConstraintName("fk_proveedor");
-        });
-        //modelBuilder.Entity<Persona>(entity =>
+        //modelBuilder.Entity<Rol_operacion>(entity =>
         //{
-        //    entity.HasKey(e => e.Id).HasName("persona_pkey");
+        //    entity.HasKey(e => e.id).HasName("rol_operacion_pkey");
+        //    //entity.HasOne(d => d.proveedor).WithMany(p => p.equipos).HasConstraintName("fk_proveedor");
         //});
+ 
 
         modelBuilder.Entity<Proveedor>(entity =>
         {

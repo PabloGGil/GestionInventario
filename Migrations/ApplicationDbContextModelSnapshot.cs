@@ -22,62 +22,7 @@ namespace GestionInventario.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("GestionInventario.Models.Persona", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("nombre")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int?>("tipo")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("username")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id")
-                        .HasName("persona_pkey");
-
-                    b.ToTable("persona", "schinv");
-                });
-
-            modelBuilder.Entity("GestionInventario.Models.Puesto", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int?>("DuenioId")
-                        .HasColumnType("integer");
-
-                    b.Property<int?>("ResponsableId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("descripcion")
-                        .HasColumnType("text");
-
-                    b.Property<string>("nombre")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id")
-                        .HasName("puesto_pkey");
-
-                    b.HasIndex("DuenioId");
-
-                    b.HasIndex("ResponsableId");
-
-                    b.ToTable("puesto", "schinv");
-                });
-
-            modelBuilder.Entity("GestionInventario.Models.bitacora", b =>
+            modelBuilder.Entity("GestionInventario.Models.Bitacora", b =>
                 {
                     b.Property<int>("id")
                         .ValueGeneratedOnAdd()
@@ -113,7 +58,7 @@ namespace GestionInventario.Migrations
                     b.ToTable("bitacora", "schinv");
                 });
 
-            modelBuilder.Entity("GestionInventario.Models.equipo", b =>
+            modelBuilder.Entity("GestionInventario.Models.Equipo", b =>
                 {
                     b.Property<int>("id_equipo")
                         .ValueGeneratedOnAdd()
@@ -165,18 +110,7 @@ namespace GestionInventario.Migrations
                     b.ToTable("equipos", "schinv");
                 });
 
-            modelBuilder.Entity("GestionInventario.Models.equipo_ubic", b =>
-                {
-                    b.Property<int?>("Id")
-                        .HasColumnType("integer");
-
-                    b.Property<int?>("id_equipo")
-                        .HasColumnType("integer");
-
-                    b.ToTable("equipo_ubic", "schinv");
-                });
-
-            modelBuilder.Entity("GestionInventario.Models.estados", b =>
+            modelBuilder.Entity("GestionInventario.Models.Estados", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -196,38 +130,79 @@ namespace GestionInventario.Migrations
                     b.ToTable("estados", "schinv");
                 });
 
-            modelBuilder.Entity("GestionInventario.Models.grupo", b =>
+            modelBuilder.Entity("GestionInventario.Models.Modulo", b =>
                 {
-                    b.Property<int>("id_grupo")
+                    b.Property<int>("id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("id_grupo"));
-
-                    b.Property<string>("descripcion")
-                        .HasColumnType("text");
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("id"));
 
                     b.Property<string>("nombre")
+                        .IsRequired()
                         .HasColumnType("text");
 
-                    b.HasKey("id_grupo")
-                        .HasName("grupos_pkey");
+                    b.HasKey("id")
+                        .HasName("modulo_pkey");
 
-                    b.ToTable("grupos", "schinv");
+                    b.ToTable("modulo", "schinv");
                 });
 
-            modelBuilder.Entity("GestionInventario.Models.perm_tipo", b =>
+            modelBuilder.Entity("GestionInventario.Models.Operacion", b =>
                 {
-                    b.Property<int?>("id_grupo")
+                    b.Property<int>("id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
-                    b.Property<int?>("id_tipo")
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("id"));
+
+                    b.Property<int>("moduloId")
                         .HasColumnType("integer");
 
-                    b.ToTable("perm_tipo", "schinv");
+                    b.Property<string>("nombre")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("id")
+                        .HasName("operacion_pkey");
+
+                    b.HasIndex("moduloId");
+
+                    b.ToTable("operacion", "schinv");
                 });
 
-            modelBuilder.Entity("GestionInventario.Models.proveedor", b =>
+            modelBuilder.Entity("GestionInventario.Models.Persona", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("nombre")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("password")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("rolId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("tipo")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("username")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id")
+                        .HasName("persona_pkey");
+
+                    b.ToTable("persona", "schinv");
+                });
+
+            modelBuilder.Entity("GestionInventario.Models.Proveedor", b =>
                 {
                     b.Property<int>("id_proveedor")
                         .ValueGeneratedOnAdd()
@@ -256,7 +231,80 @@ namespace GestionInventario.Migrations
                     b.ToTable("proveedor", "schinv");
                 });
 
-            modelBuilder.Entity("GestionInventario.Models.tipo_equipo", b =>
+            modelBuilder.Entity("GestionInventario.Models.Puesto", b =>
+                {
+                    b.Property<int>("id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("id"));
+
+                    b.Property<int?>("DuenioId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("ResponsableId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("descripcion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("nombre")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("id")
+                        .HasName("puesto_pkey");
+
+                    b.HasIndex("DuenioId");
+
+                    b.HasIndex("ResponsableId");
+
+                    b.ToTable("puesto", "schinv");
+                });
+
+            modelBuilder.Entity("GestionInventario.Models.Rol", b =>
+                {
+                    b.Property<int>("id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("id"));
+
+                    b.Property<string>("descripcion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("nombre")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int?>("personaId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("id")
+                        .HasName("rol_pkey");
+
+                    b.HasIndex("personaId");
+
+                    b.ToTable("rol", "schinv");
+                });
+
+            modelBuilder.Entity("GestionInventario.Models.Rol_operacion", b =>
+                {
+                    b.Property<int>("rolId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("operacionId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("rolId", "operacionId")
+                        .HasName("rol_operacion_pkey");
+
+                    b.HasIndex("operacionId");
+
+                    b.ToTable("Rol_operacion", "schinv");
+                });
+
+            modelBuilder.Entity("GestionInventario.Models.TipoEquipo", b =>
                 {
                     b.Property<int>("id_tipo")
                         .ValueGeneratedOnAdd()
@@ -279,7 +327,7 @@ namespace GestionInventario.Migrations
                     b.ToTable("tipo_equipo", "schinv");
                 });
 
-            modelBuilder.Entity("GestionInventario.Models.tipo_persona", b =>
+            modelBuilder.Entity("GestionInventario.Models.TipoPersona", b =>
                 {
                     b.Property<int>("id_tipopersona")
                         .ValueGeneratedOnAdd()
@@ -302,15 +350,48 @@ namespace GestionInventario.Migrations
                     b.ToTable("tipo_persona", "schinv");
                 });
 
-            modelBuilder.Entity("GestionInventario.Models.usr_grupo", b =>
+            modelBuilder.Entity("GestionInventario.Models.Equipo", b =>
                 {
-                    b.Property<int?>("id_grupo")
-                        .HasColumnType("integer");
+                    b.HasOne("GestionInventario.Models.Estados", "estado")
+                        .WithMany("equipos")
+                        .HasForeignKey("estado_id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.Property<int?>("id_usuario")
-                        .HasColumnType("integer");
+                    b.HasOne("GestionInventario.Models.Proveedor", "proveedor")
+                        .WithMany("equipos")
+                        .HasForeignKey("proveedor_id")
+                        .HasConstraintName("fk_proveedor");
 
-                    b.ToTable("usr_grupo", "schinv");
+                    b.HasOne("GestionInventario.Models.Puesto", "puesto")
+                        .WithMany("equipos")
+                        .HasForeignKey("puesto_id")
+                        .IsRequired()
+                        .HasConstraintName("fk_puesto");
+
+                    b.HasOne("GestionInventario.Models.TipoEquipo", "tipo")
+                        .WithMany("equipos")
+                        .HasForeignKey("tipo_id")
+                        .IsRequired()
+                        .HasConstraintName("fk_tipo_equipo");
+
+                    b.Navigation("estado");
+
+                    b.Navigation("proveedor");
+
+                    b.Navigation("puesto");
+
+                    b.Navigation("tipo");
+                });
+
+            modelBuilder.Entity("GestionInventario.Models.Operacion", b =>
+                {
+                    b.HasOne("GestionInventario.Models.Modulo", "Modulo")
+                        .WithMany("operaciones")
+                        .HasForeignKey("moduloId")
+                        .IsRequired();
+
+                    b.Navigation("Modulo");
                 });
 
             modelBuilder.Entity("GestionInventario.Models.Puesto", b =>
@@ -328,38 +409,49 @@ namespace GestionInventario.Migrations
                     b.Navigation("Responsable");
                 });
 
-            modelBuilder.Entity("GestionInventario.Models.equipo", b =>
+            modelBuilder.Entity("GestionInventario.Models.Rol", b =>
                 {
-                    b.HasOne("GestionInventario.Models.estados", "estado")
-                        .WithMany("equipos")
-                        .HasForeignKey("estado_id")
+                    b.HasOne("GestionInventario.Models.Persona", "Persona")
+                        .WithMany("Roles")
+                        .HasForeignKey("personaId");
+
+                    b.Navigation("Persona");
+                });
+
+            modelBuilder.Entity("GestionInventario.Models.Rol_operacion", b =>
+                {
+                    b.HasOne("GestionInventario.Models.Rol", "Rol")
+                        .WithMany("RolesOperaciones")
+                        .HasForeignKey("operacionId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("GestionInventario.Models.proveedor", "proveedor")
-                        .WithMany("equipos")
-                        .HasForeignKey("proveedor_id")
-                        .HasConstraintName("fk_proveedor");
-
-                    b.HasOne("GestionInventario.Models.Puesto", "puesto")
-                        .WithMany("equipos")
-                        .HasForeignKey("puesto_id")
                         .IsRequired()
-                        .HasConstraintName("fk_puesto");
+                        .HasConstraintName("fk_rol_operaciones_operacion");
 
-                    b.HasOne("GestionInventario.Models.tipo_equipo", "tipo")
-                        .WithMany("equipos")
-                        .HasForeignKey("tipo_id")
+                    b.HasOne("GestionInventario.Models.Operacion", "Operacion")
+                        .WithMany("RolesOperaciones")
+                        .HasForeignKey("rolId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("fk_tipo_equipo");
+                        .HasConstraintName("fk_rol_operaciones_rol");
 
-                    b.Navigation("estado");
+                    b.Navigation("Operacion");
 
-                    b.Navigation("proveedor");
+                    b.Navigation("Rol");
+                });
 
-                    b.Navigation("puesto");
+            modelBuilder.Entity("GestionInventario.Models.Estados", b =>
+                {
+                    b.Navigation("equipos");
+                });
 
-                    b.Navigation("tipo");
+            modelBuilder.Entity("GestionInventario.Models.Modulo", b =>
+                {
+                    b.Navigation("operaciones");
+                });
+
+            modelBuilder.Entity("GestionInventario.Models.Operacion", b =>
+                {
+                    b.Navigation("RolesOperaciones");
                 });
 
             modelBuilder.Entity("GestionInventario.Models.Persona", b =>
@@ -367,6 +459,13 @@ namespace GestionInventario.Migrations
                     b.Navigation("PuestosDuenio");
 
                     b.Navigation("PuestosResponsable");
+
+                    b.Navigation("Roles");
+                });
+
+            modelBuilder.Entity("GestionInventario.Models.Proveedor", b =>
+                {
+                    b.Navigation("equipos");
                 });
 
             modelBuilder.Entity("GestionInventario.Models.Puesto", b =>
@@ -374,17 +473,12 @@ namespace GestionInventario.Migrations
                     b.Navigation("equipos");
                 });
 
-            modelBuilder.Entity("GestionInventario.Models.estados", b =>
+            modelBuilder.Entity("GestionInventario.Models.Rol", b =>
                 {
-                    b.Navigation("equipos");
+                    b.Navigation("RolesOperaciones");
                 });
 
-            modelBuilder.Entity("GestionInventario.Models.proveedor", b =>
-                {
-                    b.Navigation("equipos");
-                });
-
-            modelBuilder.Entity("GestionInventario.Models.tipo_equipo", b =>
+            modelBuilder.Entity("GestionInventario.Models.TipoEquipo", b =>
                 {
                     b.Navigation("equipos");
                 });

@@ -10,11 +10,11 @@ namespace GestionInventario.Controllers
     public class EquiposController : Controller
     {
         private readonly ApplicationDbContext _contexto;
-        public bitacora datoBitacora;
+        public Bitacora datoBitacora;
         public EquiposController(ApplicationDbContext contexto)
         {
             _contexto = contexto;
-            datoBitacora = new bitacora();
+            datoBitacora = new Bitacora();
             datoBitacora.fecha = DateTime.Now;
             datoBitacora.objetoAfectado = "Tabla Equipo";
             datoBitacora.usuario = "aca va el usuario logiado";
@@ -64,7 +64,7 @@ namespace GestionInventario.Controllers
             var tipoEq = _contexto.tipo_equipos.ToList() ?? new List<TipoEquipo>();
             ViewBag.tipos = new SelectList(tipoEq, "id_tipo", "nombre");
 
-            var proveedores = _contexto.proveedors.ToList() ?? new List<Proveedor>();
+            var proveedores = _contexto.proveedores.ToList() ?? new List<Proveedor>();
             ViewBag.proveedores = new SelectList(proveedores, "id_proveedor", "nombre");
             return View();
         }
@@ -110,7 +110,7 @@ namespace GestionInventario.Controllers
             var tipoEq = _contexto.tipo_equipos.ToList() ?? new List<TipoEquipo>();
             ViewBag.tipos = new SelectList(tipoEq, "id_tipo", "nombre");
 
-            var proveedores = _contexto.proveedors.ToList() ?? new List<Proveedor>();
+            var proveedores = _contexto.proveedores.ToList() ?? new List<Proveedor>();
             ViewBag.proveedores = new SelectList(proveedores, "id_proveedor", "nombre");
             return View();
         }

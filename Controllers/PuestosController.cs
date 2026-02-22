@@ -10,11 +10,11 @@ namespace GestionInventario.Controllers
     public class PuestosController : Controller
     {
         private readonly ApplicationDbContext _contexto;
-        public bitacora datoBitacora;
+        public Bitacora datoBitacora;
         public PuestosController(ApplicationDbContext contexto)
         {
             _contexto = contexto;
-            datoBitacora = new bitacora();
+            datoBitacora = new Bitacora();
             datoBitacora.fecha = DateTime.Now;
             datoBitacora.objetoAfectado = "Tabla Puesto";
             datoBitacora.usuario = "aca va el usuario logiado";

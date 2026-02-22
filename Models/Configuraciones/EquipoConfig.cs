@@ -13,7 +13,9 @@ namespace GestionInventario.Models.Configuraciones
 
             builder.Property(e => e.id_equipo).HasDefaultValueSql("nextval('schinv.equipo_id_equipo_seq'::regclass)");
 
-            builder.HasOne(d => d.proveedor).WithMany(p => p.equipos).HasConstraintName("fk_proveedor");
+            builder.HasOne(d => d.proveedor)
+                .WithMany(p => p.equipos)
+                .HasConstraintName("fk_proveedor");
 
             builder.HasOne(d => d.puesto).WithMany(p => p.equipos)
                 .OnDelete(DeleteBehavior.ClientSetNull)

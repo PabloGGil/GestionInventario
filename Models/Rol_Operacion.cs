@@ -10,9 +10,12 @@ namespace GestionInventario.Models;
 [Table("rol_operacion", Schema = "schinv")]
 public partial class Rol_operacion
 {
-    [Key]
-    public int id { get; set; }
-    public int rolId { get; set; }
+    public int rolId { get; set; } // FK a rol
 
-    public int operacionId { get; set; }
+    public int operacionId { get; set; }  // FK a operacion
+
+    //propiedades de navegacion
+
+    public Rol Rol { get; set; }
+    public Operacion Operacion {  get; set; }
 }
